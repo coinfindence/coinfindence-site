@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coinfindence | Performance Dashboard</title>
+<meta name="description" content="Multi-market performance for SMC Slayer λ Pro: BTC, ETH and XAU monthly PnL, equity curves, win rates and drawdowns, shown in the open.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(assets/fonts/Archivo-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(assets/fonts/Archivo-800.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(assets/fonts/Archivo-900.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/Inter-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/Inter-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/fonts/Inter-600.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/JetBrainsMono-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/JetBrainsMono-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/fonts/JetBrainsMono-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+:root{--ink:#07090d;--ink-2:#0b0e14;--panel:#10141d;--line:rgba(244,239,230,.1);
+--line-strong:rgba(244,239,230,.18);--bone:#f4efe6;--bone-dim:#b9bcc4;--bone-faint:#7d828e;
+--gold:#f5b301;--gold-soft:#ffd34d;--red:#e03131;--green:#2fbf71;--max:1240px;
+--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:Inter,system-ui,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:#14100a}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.mono{font-family:"JetBrains Mono",monospace}
+header{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,13,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-weight:800}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand small{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--bone-dim)}
+.nav nav a{padding:4px 0;transition:color .2s}
+.nav nav a:hover,.nav nav a.on{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:Archivo,sans-serif;font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .18s var(--ease),background .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-gold{background:var(--gold);color:#171106}.btn-gold:hover{background:var(--gold-soft);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--bone);background:rgba(244,239,230,.03)}
+.btn-ghost:hover{transform:translateY(-2px)}
+.btn-sm{padding:10px 20px;font-size:14px}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line-strong);border-radius:10px;color:var(--bone);width:42px;height:42px;cursor:pointer;font-size:18px}
+.page-head{padding:150px 0 54px;position:relative;overflow:hidden}
+.page-head::before{content:"";position:absolute;inset:0;background:radial-gradient(680px 400px at 85% 0,rgba(245,179,1,.13),transparent 62%),linear-gradient(rgba(244,239,230,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(244,239,230,.035) 1px,transparent 1px);background-size:auto,72px 72px,72px 72px;mask-image:linear-gradient(to bottom,black 40%,transparent 95%)}
+.page-head .wrap{position:relative}
+.page-head h1{font-size:clamp(44px,6vw,76px);font-weight:900;text-transform:uppercase}
+.page-head h1 .gold{color:var(--gold)}
+.page-head p{color:var(--bone-dim);font-size:17.5px;max-width:42em;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:52px 0 44px;color:var(--bone-faint);font-size:14px;margin-top:110px}
+.foot{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}.foot nav a:hover{color:var(--bone)}
+.risk-note{margin-top:34px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.7;max-width:72em}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1020px){
+ .nav nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,9,13,.97);border-bottom:1px solid var(--line);padding:12px 24px 20px}
+ .nav nav.open{display:flex}.nav nav a{padding:13px 0;border-bottom:1px solid var(--line)}
+ .menu-btn{display:block}.nav .btn{display:none}
+}
+@media(max-width:600px){.wrap{width:calc(100% - 36px)}.page-head{padding-top:118px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{font-family:Archivo,sans-serif;font-weight:700;font-size:15px;padding:12px 24px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--bone-dim);cursor:pointer;transition:all .22s var(--ease)}
+.tab:hover{color:var(--bone)}
+.tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#171106}
+.market-note{color:var(--bone-dim);margin:20px 0 34px;max-width:46em}
+.market-note b{color:var(--gold);font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(180deg,var(--panel),transparent)}
+.kpi .label{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-faint)}
+.kpi .value{font-family:Archivo,sans-serif;font-size:38px;font-weight:900;letter-spacing:-.03em;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.kpi .hint{color:var(--bone-faint);font-size:13.5px}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.card{border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--panel);margin-bottom:16px}
+.card h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.card .sub{color:var(--bone-faint);font-size:14.5px;margin-bottom:22px}
+.legend{display:flex;gap:22px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--bone-faint);margin-bottom:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.bars{height:200px;position:relative}
+.bar{position:absolute;border-radius:3px;min-height:2px;transition:opacity .2s;cursor:pointer}
+.bar:hover{opacity:.75}
+.bar.pos-b{background:linear-gradient(180deg,var(--gold-soft),var(--gold))}
+.bar.neg-b{background:linear-gradient(180deg,var(--red),#8c2b2b)}
+.bars-wrap{position:relative}
+.zero{position:absolute;left:0;right:0;border-top:1px dashed rgba(244,239,230,.25)}
+.axis{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--bone-faint);margin-top:10px}
+#barTip{position:absolute;pointer-events:none;background:#171106;color:var(--bone);border:1px solid var(--gold);border-radius:10px;padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;opacity:0;transition:opacity .15s;transform:translate(-50%,-110%);white-space:nowrap;z-index:5}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-faint);text-align:right;padding:12px 14px;border-bottom:1px solid var(--line-strong)}
+th:first-child,td:first-child{text-align:left}
+td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;font-size:15px;color:var(--bone-dim)}
+td:first-child{color:var(--bone);font-family:"JetBrains Mono",monospace;font-size:13.5px}
+tbody tr{transition:background .15s} tbody tr:hover{background:rgba(244,239,230,.03)}
+.insight{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.insight .kpi .value{font-size:27px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.insight{grid-template-columns:repeat(2,1fr)}.card{padding:22px 16px;overflow-x:auto}table{min-width:620px}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr 1fr}.kpi .value{font-size:29px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="index.html"><img src="assets/logo.png" alt="Coinfindence whale logo"><span><small>Structured Trading</small>Coinfindence</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav id="mainNav"><a href="index.html#engines">Engines</a><a href="index.html#features">Features</a><a href="performance.html" class=on>Performance</a><a href="alert_guide.html">Alert Guide</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a></nav>
+<a class="btn btn-gold btn-sm" href="index.html#pricing">View plans</a>
+</div></header>
+
+<main>
+<div class="page-head"><div class="wrap">
+<h1>Performance,<br><span class="gold">in the open.</span></h1>
+<p>Every month, every market, including the ugly ones. Switch markets, inspect the equity curve, and judge the system the way it judges a setup.</p>
+</div></div>
+<div class="wrap">
+<div class="tabs reveal" role="tablist" aria-label="Market" id="marketTabs"></div>
+<p class="market-note reveal" id="marketNote"></p>
+<div class="kpis reveal" id="kpis"></div>
+<div class="card reveal">
+<h2>Equity curve</h2><p class="sub">Cumulative net PnL by month. The drawdowns are part of the story, so they stay in the picture.</p>
+<div id="equity"></div>
+<div class="axis"><span id="eqStart"></span><span id="eqEnd"></span></div>
+</div>
+<div class="card reveal">
+<h2>Monthly performance</h2><p class="sub">Net PnL per month. Hover a bar for the exact figure.</p>
+<div class="legend"><span><i style="background:var(--gold)"></i>Positive month</span><span><i style="background:var(--red)"></i>Negative month</span></div>
+<div class="bars-wrap"><div class="bars" id="bars"></div><div id="barTip"></div></div>
+<div class="axis"><span id="barStart"></span><span id="barEnd"></span></div>
+</div>
+<div class="insight reveal" id="insight" style="margin-bottom:16px"></div>
+<div class="card reveal">
+<h2>Monthly breakdown</h2><p class="sub">Latest month first.</p>
+<table><thead><tr><th>Month</th><th>Net PnL</th><th>Net R</th><th>Win rate</th><th>Max DD (R)</th><th>Trades</th></tr></thead>
+<tbody id="tbody"></tbody></table>
+<div style="text-align:center;margin-top:24px"><button class="btn btn-ghost btn-sm" id="toggleRows">Show all months</button></div>
+</div>
+<p style="color:var(--bone-faint);font-size:13.5px;max-width:64em">Backtested / recorded system results exported from the strategy workbook. Past performance does not guarantee future results, and markets that worked historically may not work going forward.</p>
+</div>
+</main>
+
+<footer><div class="wrap">
+<div class="foot">
+<a class="brand" href="index.html"><img src="assets/logo.png" alt="" style="width:36px;height:36px;object-fit:contain"><span><small>Structured Trading</small>Coinfindence</span></a>
+<nav><a href="index.html#engines">Engines</a><a href="performance.html">Performance</a><a href="alert_guide.html">Alert Guide</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a></nav>
+</div>
+<p class="risk-note">SMC Slayer λ Pro is an execution framework for timing and decision quality. It does not predict markets and does not guarantee profits. Trading involves substantial risk of loss; past performance is not indicative of future results. Only trade with capital you can afford to lose, and do your own research.</p>
+<p style="margin-top:18px">© Coinfindence · SMC Slayer λ Pro — Structure. Confirmation. Execution.</p>
+</div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'✕':'☰'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const DATA = {"ETH": {"summary": {"period_start": "2020-01", "period_end": "2026-03", "months": 75, "net_pnl": 8936.04, "net_r": 15.69, "avg_win_rate": 37.59, "worst_mdd": 5.32, "avg_trades": 12.96, "positive_months": 35, "negative_months": 40, "best_month_pnl": 5519.45, "worst_month_pnl": -3055.08, "best_month_r": 7.47, "worst_month_r": -4.36}, "rows": [{"month": "2026-03", "net_pnl": 808.25, "net_r": 1.0, "win_rate": 45.5, "max_drawdown_r": 0.45, "trades": 11.0}, {"month": "2026-02", "net_pnl": 1425.63, "net_r": 1.92, "win_rate": 41.7, "max_drawdown_r": 2.69, "trades": 12.0}, {"month": "2026-01", "net_pnl": -2052.87, "net_r": -2.76, "win_rate": 14.3, "max_drawdown_r": 3.45, "trades": 7.0}, {"month": "2025-12", "net_pnl": 62.94, "net_r": 0.15, "win_rate": 35.3, "max_drawdown_r": 1.27, "trades": 17.0}, {"month": "2025-11", "net_pnl": 1808.63, "net_r": 2.43, "win_rate": 41.2, "max_drawdown_r": 1.86, "trades": 17.0}, {"month": "2025-10", "net_pnl": -2401.41, "net_r": -3.23, "win_rate": 36.4, "max_drawdown_r": 4.22, "trades": 11.0}, {"month": "2025-09", "net_pnl": -1237.75, "net_r": -2.25, "win_rate": 40.0, "max_drawdown_r": 1.81, "trades": 15.0}, {"month": "2025-08", "net_pnl": -722.68, "net_r": -0.73, "win_rate": 57.1, "max_drawdown_r": 1.66, "trades": 14.0}, {"month": "2025-07", "net_pnl": 559.92, "net_r": 0.65, "win_rate": 37.5, "max_drawdown_r": 3.07, "trades": 16.0}, {"month": "2025-06", "net_pnl": -1890.49, "net_r": -2.87, "win_rate": 25.0, "max_drawdown_r": 3.6, "trades": 16.0}, {"month": "2025-05", "net_pnl": 678.45, "net_r": 1.32, "win_rate": 60.0, "max_drawdown_r": 3.02, "trades": 15.0}, {"month": "2025-04", "net_pnl": -1099.25, "net_r": -1.72, "win_rate": 23.1, "max_drawdown_r": 3.21, "trades": 13.0}, {"month": "2025-03", "net_pnl": 627.29, "net_r": 0.56, "win_rate": 40.0, "max_drawdown_r": 2.97, "trades": 10.0}, {"month": "2025-02", "net_pnl": -63.73, "net_r": -0.16, "win_rate": 20.0, "max_drawdown_r": 2.1, "trades": 10.0}, {"month": "2025-01", "net_pnl": -1958.53, "net_r": -2.71, "win_rate": 22.2, "max_drawdown_r": 2.55, "trades": 9.0}, {"month": "2024-12", "net_pnl": -1924.59, "net_r": -2.66, "win_rate": 38.5, "max_drawdown_r": 2.71, "trades": 13.0}, {"month": "2024-11", "net_pnl": -1654.01, "net_r": -2.68, "win_rate": 45.5, "max_drawdown_r": 2.52, "trades": 11.0}, {"month": "2024-10", "net_pnl": -1010.29, "net_r": -1.64, "win_rate": 30.8, "max_drawdown_r": 2.59, "trades": 13.0}, {"month": "2024-09", "net_pnl": -1770.61, "net_r": -2.38, "win_rate": 30.0, "max_drawdown_r": 3.28, "trades": 10.0}, {"month": "2024-08", "net_pnl": -132.57, "net_r": -0.1, "win_rate": 38.1, "max_drawdown_r": 2.68, "trades": 21.0}, {"month": "2024-07", "net_pnl": 3681.79, "net_r": 4.75, "win_rate": 57.1, "max_drawdown_r": 1.89, "trades": 14.0}, {"month": "2024-06", "net_pnl": -896.52, "net_r": -1.2, "win_rate": 33.3, "max_drawdown_r": 2.33, "trades": 9.0}, {"month": "2024-05", "net_pnl": -1910.35, "net_r": -2.81, "win_rate": 36.4, "max_drawdown_r": 2.69, "trades": 11.0}, {"month": "2024-04", "net_pnl": 752.76, "net_r": 0.76, "win_rate": 29.4, "max_drawdown_r": 3.0, "trades": 17.0}, {"month": "2024-03", "net_pnl": 1002.92, "net_r": 2.37, "win_rate": 58.3, "max_drawdown_r": 2.22, "trades": 12.0}, {"month": "2024-02", "net_pnl": 4740.31, "net_r": 6.51, "win_rate": 66.7, "max_drawdown_r": 1.25, "trades": 15.0}, {"month": "2024-01", "net_pnl": 3806.81, "net_r": 6.79, "win_rate": 69.2, "max_drawdown_r": 1.67, "trades": 13.0}, {"month": "2023-12", "net_pnl": -2067.77, "net_r": -3.2, "win_rate": 45.5, "max_drawdown_r": 4.39, "trades": 11.0}, {"month": "2023-11", "net_pnl": 387.94, "net_r": 0.28, "win_rate": 30.0, "max_drawdown_r": 2.29, "trades": 10.0}, {"month": "2023-10", "net_pnl": -1485.63, "net_r": -1.85, "win_rate": 40.0, "max_drawdown_r": 2.72, "trades": 10.0}, {"month": "2023-09", "net_pnl": -177.1, "net_r": -0.26, "win_rate": 40.0, "max_drawdown_r": 0.8, "trades": 5.0}, {"month": "2023-08", "net_pnl": -1902.16, "net_r": -2.8, "win_rate": 0.0, "max_drawdown_r": 2.8, "trades": 5.0}, {"month": "2023-07", "net_pnl": 1133.9, "net_r": 1.31, "win_rate": 30.0, "max_drawdown_r": 1.39, "trades": 10.0}, {"month": "2023-06", "net_pnl": -171.36, "net_r": -0.59, "win_rate": 10.0, "max_drawdown_r": 0.92, "trades": 10.0}, {"month": "2023-05", "net_pnl": -674.54, "net_r": -1.22, "win_rate": 20.0, "max_drawdown_r": 1.01, "trades": 10.0}, {"month": "2023-04", "net_pnl": 1453.39, "net_r": 2.72, "win_rate": 50.0, "max_drawdown_r": 1.1, "trades": 8.0}, {"month": "2023-03", "net_pnl": -1908.51, "net_r": -2.86, "win_rate": 11.1, "max_drawdown_r": 2.07, "trades": 9.0}, {"month": "2023-02", "net_pnl": 2440.01, "net_r": 3.9, "win_rate": 50.0, "max_drawdown_r": 0.6, "trades": 12.0}, {"month": "2023-01", "net_pnl": -375.21, "net_r": -0.51, "win_rate": 20.0, "max_drawdown_r": 2.8, "trades": 10.0}, {"month": "2022-12", "net_pnl": -233.02, "net_r": -0.31, "win_rate": 25.0, "max_drawdown_r": 1.08, "trades": 4.0}, {"month": "2022-11", "net_pnl": -238.78, "net_r": -0.07, "win_rate": 30.8, "max_drawdown_r": 1.37, "trades": 13.0}, {"month": "2022-10", "net_pnl": -1972.17, "net_r": -2.66, "win_rate": 0.0, "max_drawdown_r": 1.66, "trades": 6.0}, {"month": "2022-09", "net_pnl": 268.0, "net_r": 0.95, "win_rate": 37.5, "max_drawdown_r": 1.02, "trades": 8.0}, {"month": "2022-08", "net_pnl": -822.48, "net_r": -1.08, "win_rate": 45.5, "max_drawdown_r": 2.37, "trades": 11.0}, {"month": "2022-07", "net_pnl": 1655.25, "net_r": 2.27, "win_rate": 44.4, "max_drawdown_r": 2.11, "trades": 18.0}, {"month": "2022-06", "net_pnl": -1546.71, "net_r": -2.35, "win_rate": 33.3, "max_drawdown_r": 2.16, "trades": 12.0}, {"month": "2022-05", "net_pnl": -1294.13, "net_r": -1.93, "win_rate": 37.5, "max_drawdown_r": 2.05, "trades": 16.0}, {"month": "2022-04", "net_pnl": 3686.93, "net_r": 4.97, "win_rate": 69.2, "max_drawdown_r": 0.75, "trades": 13.0}, {"month": "2022-03", "net_pnl": -3055.08, "net_r": -4.36, "win_rate": 12.5, "max_drawdown_r": 3.41, "trades": 8.0}, {"month": "2022-02", "net_pnl": 689.62, "net_r": 1.99, "win_rate": 38.5, "max_drawdown_r": 2.09, "trades": 13.0}, {"month": "2022-01", "net_pnl": 334.76, "net_r": 0.45, "win_rate": 40.0, "max_drawdown_r": 0.97, "trades": 15.0}, {"month": "2021-12", "net_pnl": -212.31, "net_r": -0.64, "win_rate": 50.0, "max_drawdown_r": 1.56, "trades": 10.0}, {"month": "2021-11", "net_pnl": -604.64, "net_r": -0.52, "win_rate": 33.3, "max_drawdown_r": 2.36, "trades": 12.0}, {"month": "2021-10", "net_pnl": -1299.76, "net_r": -2.18, "win_rate": 38.9, "max_drawdown_r": 3.84, "trades": 18.0}, {"month": "2021-09", "net_pnl": -1391.91, "net_r": -2.13, "win_rate": 21.4, "max_drawdown_r": 2.44, "trades": 14.0}, {"month": "2021-08", "net_pnl": 891.63, "net_r": 2.23, "win_rate": 46.7, "max_drawdown_r": 2.27, "trades": 15.0}, {"month": "2021-07", "net_pnl": 998.35, "net_r": 1.27, "win_rate": 38.5, "max_drawdown_r": 1.89, "trades": 13.0}, {"month": "2021-06", "net_pnl": -763.75, "net_r": -0.92, "win_rate": 56.3, "max_drawdown_r": 1.69, "trades": 16.0}, {"month": "2021-05", "net_pnl": 5519.45, "net_r": 7.47, "win_rate": 50.0, "max_drawdown_r": 1.04, "trades": 18.0}, {"month": "2021-04", "net_pnl": 325.4, "net_r": 0.4, "win_rate": 53.3, "max_drawdown_r": 1.48, "trades": 15.0}, {"month": "2021-03", "net_pnl": -1609.81, "net_r": -2.34, "win_rate": 36.4, "max_drawdown_r": 3.07, "trades": 11.0}, {"month": "2021-02", "net_pnl": 1104.79, "net_r": 1.85, "win_rate": 52.6, "max_drawdown_r": 1.58, "trades": 19.0}, {"month": "2021-01", "net_pnl": 238.92, "net_r": 0.71, "win_rate": 23.8, "max_drawdown_r": 5.32, "trades": 21.0}, {"month": "2020-12", "net_pnl": -2156.6, "net_r": -2.39, "win_rate": 35.3, "max_drawdown_r": 4.57, "trades": 17.0}, {"month": "2020-11", "net_pnl": 808.83, "net_r": 0.56, "win_rate": 45.0, "max_drawdown_r": 3.36, "trades": 20.0}, {"month": "2020-10", "net_pnl": 893.89, "net_r": 1.33, "win_rate": 42.9, "max_drawdown_r": 1.92, "trades": 14.0}, {"month": "2020-09", "net_pnl": -1008.64, "net_r": -1.17, "win_rate": 27.8, "max_drawdown_r": 2.91, "trades": 18.0}, {"month": "2020-08", "net_pnl": -940.75, "net_r": -1.52, "win_rate": 21.4, "max_drawdown_r": 4.14, "trades": 14.0}, {"month": "2020-07", "net_pnl": 3958.15, "net_r": 6.02, "win_rate": 64.7, "max_drawdown_r": 0.52, "trades": 17.0}, {"month": "2020-06", "net_pnl": -996.5, "net_r": -1.63, "win_rate": 27.8, "max_drawdown_r": 1.94, "trades": 18.0}, {"month": "2020-05", "net_pnl": 2351.38, "net_r": 3.22, "win_rate": 36.4, "max_drawdown_r": 1.97, "trades": 11.0}, {"month": "2020-04", "net_pnl": 3294.72, "net_r": 5.08, "win_rate": 58.3, "max_drawdown_r": 1.4, "trades": 12.0}, {"month": "2020-03", "net_pnl": 2533.36, "net_r": 3.39, "win_rate": 33.3, "max_drawdown_r": 2.94, "trades": 15.0}, {"month": "2020-02", "net_pnl": 3384.82, "net_r": 5.3, "win_rate": 47.1, "max_drawdown_r": 3.54, "trades": 17.0}, {"month": "2020-01", "net_pnl": 261.82, "net_r": 0.2, "win_rate": 44.4, "max_drawdown_r": 4.42, "trades": 18.0}]}, "BTC": {"summary": {"period_start": "2020-01", "period_end": "2026-03", "months": 75, "net_pnl": 16982.36, "net_r": 23.94, "avg_win_rate": 36.26, "worst_mdd": 3.94, "avg_trades": 13.71, "positive_months": 40, "negative_months": 35, "best_month_pnl": 3991.98, "worst_month_pnl": -2493.5, "best_month_r": 6.28, "worst_month_r": -3.4}, "rows": [{"month": "2026-03", "net_pnl": 905.11, "net_r": 1.64, "win_rate": 50.0, "max_drawdown_r": 0.94, "trades": 18.0}, {"month": "2026-02", "net_pnl": 1756.37, "net_r": 3.4, "win_rate": 31.8, "max_drawdown_r": 1.95, "trades": 22.0}, {"month": "2026-01", "net_pnl": 589.56, "net_r": 1.21, "win_rate": 55.6, "max_drawdown_r": 2.18, "trades": 18.0}, {"month": "2025-12", "net_pnl": 1767.36, "net_r": 2.38, "win_rate": 45.5, "max_drawdown_r": 0.94, "trades": 11.0}, {"month": "2025-11", "net_pnl": 1866.43, "net_r": 3.06, "win_rate": 52.9, "max_drawdown_r": 1.33, "trades": 17.0}, {"month": "2025-10", "net_pnl": 3678.53, "net_r": 5.0, "win_rate": 40.0, "max_drawdown_r": 2.3, "trades": 20.0}, {"month": "2025-09", "net_pnl": 1606.53, "net_r": 2.62, "win_rate": 41.2, "max_drawdown_r": 2.39, "trades": 17.0}, {"month": "2025-08", "net_pnl": 2981.32, "net_r": 4.06, "win_rate": 55.0, "max_drawdown_r": 1.07, "trades": 20.0}, {"month": "2025-07", "net_pnl": -1977.35, "net_r": -2.85, "win_rate": 16.7, "max_drawdown_r": 2.95, "trades": 6.0}, {"month": "2025-06", "net_pnl": -1371.53, "net_r": -2.31, "win_rate": 44.4, "max_drawdown_r": 1.7, "trades": 9.0}, {"month": "2025-05", "net_pnl": 2182.13, "net_r": 2.86, "win_rate": 58.8, "max_drawdown_r": 2.47, "trades": 17.0}, {"month": "2025-04", "net_pnl": 1991.76, "net_r": 2.7, "win_rate": 43.8, "max_drawdown_r": 1.16, "trades": 16.0}, {"month": "2025-03", "net_pnl": 100.21, "net_r": -0.35, "win_rate": 27.8, "max_drawdown_r": 2.38, "trades": 18.0}, {"month": "2025-02", "net_pnl": -2314.09, "net_r": -3.37, "win_rate": 10.0, "max_drawdown_r": 3.33, "trades": 10.0}, {"month": "2025-01", "net_pnl": 974.09, "net_r": 2.06, "win_rate": 57.1, "max_drawdown_r": 1.82, "trades": 14.0}, {"month": "2024-12", "net_pnl": -1878.19, "net_r": -2.53, "win_rate": 25.0, "max_drawdown_r": 2.65, "trades": 4.0}, {"month": "2024-11", "net_pnl": 2098.72, "net_r": 3.04, "win_rate": 57.1, "max_drawdown_r": 1.0, "trades": 21.0}, {"month": "2024-10", "net_pnl": -2379.21, "net_r": -3.04, "win_rate": 28.6, "max_drawdown_r": 3.69, "trades": 14.0}, {"month": "2024-09", "net_pnl": 334.46, "net_r": -0.02, "win_rate": 64.3, "max_drawdown_r": 0.92, "trades": 14.0}, {"month": "2024-08", "net_pnl": 3991.98, "net_r": 6.21, "win_rate": 50.0, "max_drawdown_r": 3.52, "trades": 22.0}, {"month": "2024-07", "net_pnl": 2908.82, "net_r": 4.38, "win_rate": 38.9, "max_drawdown_r": 2.26, "trades": 18.0}, {"month": "2024-06", "net_pnl": 3184.31, "net_r": 5.73, "win_rate": 50.0, "max_drawdown_r": 1.94, "trades": 18.0}, {"month": "2024-05", "net_pnl": 2305.52, "net_r": 2.81, "win_rate": 50.0, "max_drawdown_r": 1.97, "trades": 16.0}, {"month": "2024-04", "net_pnl": 3790.08, "net_r": 5.47, "win_rate": 57.1, "max_drawdown_r": 0.09, "trades": 7.0}, {"month": "2024-03", "net_pnl": 2313.55, "net_r": 3.52, "win_rate": 38.9, "max_drawdown_r": 1.08, "trades": 18.0}, {"month": "2024-02", "net_pnl": 1248.97, "net_r": 1.42, "win_rate": 47.6, "max_drawdown_r": 1.28, "trades": 21.0}, {"month": "2024-01", "net_pnl": 1384.32, "net_r": 2.55, "win_rate": 44.4, "max_drawdown_r": 2.63, "trades": 18.0}, {"month": "2023-12", "net_pnl": -316.78, "net_r": -0.46, "win_rate": 46.7, "max_drawdown_r": 2.55, "trades": 15.0}, {"month": "2023-11", "net_pnl": -597.87, "net_r": -0.81, "win_rate": 18.2, "max_drawdown_r": 1.01, "trades": 11.0}, {"month": "2023-10", "net_pnl": -1372.29, "net_r": -2.14, "win_rate": 14.3, "max_drawdown_r": 1.95, "trades": 14.0}, {"month": "2023-09", "net_pnl": 427.54, "net_r": -0.16, "win_rate": 28.6, "max_drawdown_r": 1.61, "trades": 7.0}, {"month": "2023-08", "net_pnl": -749.5, "net_r": -1.85, "win_rate": 14.3, "max_drawdown_r": 3.32, "trades": 14.0}, {"month": "2023-07", "net_pnl": -1658.85, "net_r": -2.61, "win_rate": 0.0, "max_drawdown_r": 2.61, "trades": 5.0}, {"month": "2023-06", "net_pnl": -2156.68, "net_r": -2.9, "win_rate": 33.3, "max_drawdown_r": 3.12, "trades": 9.0}, {"month": "2023-05", "net_pnl": -1192.65, "net_r": -1.77, "win_rate": 30.0, "max_drawdown_r": 0.94, "trades": 10.0}, {"month": "2023-04", "net_pnl": -1617.47, "net_r": -2.39, "win_rate": 0.0, "max_drawdown_r": 2.04, "trades": 8.0}, {"month": "2023-03", "net_pnl": -847.26, "net_r": -1.02, "win_rate": 28.6, "max_drawdown_r": 2.17, "trades": 14.0}, {"month": "2023-02", "net_pnl": -1981.04, "net_r": -3.1, "win_rate": 28.6, "max_drawdown_r": 3.94, "trades": 7.0}, {"month": "2023-01", "net_pnl": -625.66, "net_r": -1.84, "win_rate": 31.6, "max_drawdown_r": 1.85, "trades": 19.0}, {"month": "2022-12", "net_pnl": -1089.0, "net_r": -1.47, "win_rate": 33.3, "max_drawdown_r": 1.65, "trades": 6.0}, {"month": "2022-11", "net_pnl": -1715.25, "net_r": -2.68, "win_rate": 14.3, "max_drawdown_r": 1.38, "trades": 14.0}, {"month": "2022-10", "net_pnl": 3200.74, "net_r": 5.27, "win_rate": 57.1, "max_drawdown_r": 0.37, "trades": 7.0}, {"month": "2022-09", "net_pnl": -1816.68, "net_r": -2.87, "win_rate": 37.5, "max_drawdown_r": 1.9, "trades": 8.0}, {"month": "2022-08", "net_pnl": 267.79, "net_r": 0.19, "win_rate": 50.0, "max_drawdown_r": 2.05, "trades": 18.0}, {"month": "2022-07", "net_pnl": 2498.95, "net_r": 3.55, "win_rate": 47.4, "max_drawdown_r": 0.37, "trades": 19.0}, {"month": "2022-06", "net_pnl": 902.27, "net_r": 1.46, "win_rate": 28.6, "max_drawdown_r": 1.25, "trades": 14.0}, {"month": "2022-05", "net_pnl": -2026.46, "net_r": -2.73, "win_rate": 20.0, "max_drawdown_r": 2.53, "trades": 5.0}, {"month": "2022-04", "net_pnl": 848.56, "net_r": 1.14, "win_rate": 38.5, "max_drawdown_r": 0.98, "trades": 13.0}, {"month": "2022-03", "net_pnl": -2131.74, "net_r": -3.25, "win_rate": 0.0, "max_drawdown_r": 2.79, "trades": 7.0}, {"month": "2022-02", "net_pnl": 1863.99, "net_r": 2.48, "win_rate": 53.8, "max_drawdown_r": 1.04, "trades": 13.0}, {"month": "2022-01", "net_pnl": 990.9, "net_r": 1.33, "win_rate": 41.7, "max_drawdown_r": 3.67, "trades": 12.0}, {"month": "2021-12", "net_pnl": -1675.24, "net_r": -2.8, "win_rate": 33.3, "max_drawdown_r": 3.9, "trades": 12.0}, {"month": "2021-11", "net_pnl": 3902.75, "net_r": 6.28, "win_rate": 52.9, "max_drawdown_r": 1.21, "trades": 17.0}, {"month": "2021-10", "net_pnl": -239.91, "net_r": -0.65, "win_rate": 50.0, "max_drawdown_r": 3.66, "trades": 18.0}, {"month": "2021-09", "net_pnl": -573.18, "net_r": -1.03, "win_rate": 27.8, "max_drawdown_r": 2.94, "trades": 18.0}, {"month": "2021-08", "net_pnl": -1399.79, "net_r": -1.78, "win_rate": 38.9, "max_drawdown_r": 1.5, "trades": 18.0}, {"month": "2021-07", "net_pnl": 941.28, "net_r": 0.67, "win_rate": 47.1, "max_drawdown_r": 2.55, "trades": 17.0}, {"month": "2021-06", "net_pnl": -1601.14, "net_r": -2.53, "win_rate": 22.2, "max_drawdown_r": 2.58, "trades": 9.0}, {"month": "2021-05", "net_pnl": -1986.56, "net_r": -2.9, "win_rate": 0.0, "max_drawdown_r": 2.89, "trades": 7.0}, {"month": "2021-04", "net_pnl": -1694.77, "net_r": -2.28, "win_rate": 25.0, "max_drawdown_r": 3.31, "trades": 12.0}, {"month": "2021-03", "net_pnl": -2493.5, "net_r": -3.4, "win_rate": 15.4, "max_drawdown_r": 2.12, "trades": 13.0}, {"month": "2021-02", "net_pnl": 102.54, "net_r": 0.36, "win_rate": 44.4, "max_drawdown_r": 2.43, "trades": 18.0}, {"month": "2021-01", "net_pnl": -2030.59, "net_r": -2.75, "win_rate": 30.0, "max_drawdown_r": 3.09, "trades": 10.0}, {"month": "2020-12", "net_pnl": 1879.85, "net_r": 3.24, "win_rate": 45.0, "max_drawdown_r": 1.69, "trades": 20.0}, {"month": "2020-11", "net_pnl": 1155.97, "net_r": 2.09, "win_rate": 53.3, "max_drawdown_r": 1.33, "trades": 15.0}, {"month": "2020-10", "net_pnl": -219.91, "net_r": 0.09, "win_rate": 41.2, "max_drawdown_r": 1.46, "trades": 17.0}, {"month": "2020-09", "net_pnl": -2137.06, "net_r": -3.36, "win_rate": 37.5, "max_drawdown_r": 3.62, "trades": 8.0}, {"month": "2020-08", "net_pnl": -1716.0, "net_r": -2.78, "win_rate": 25.0, "max_drawdown_r": 2.49, "trades": 12.0}, {"month": "2020-07", "net_pnl": 703.85, "net_r": 0.76, "win_rate": 26.7, "max_drawdown_r": 1.6, "trades": 15.0}, {"month": "2020-06", "net_pnl": 568.72, "net_r": 0.73, "win_rate": 16.7, "max_drawdown_r": 1.44, "trades": 12.0}, {"month": "2020-05", "net_pnl": -1084.3, "net_r": -1.45, "win_rate": 42.9, "max_drawdown_r": 2.88, "trades": 14.0}, {"month": "2020-04", "net_pnl": 2136.2, "net_r": 3.15, "win_rate": 44.4, "max_drawdown_r": 1.23, "trades": 9.0}, {"month": "2020-03", "net_pnl": -1517.6, "net_r": -2.17, "win_rate": 30.8, "max_drawdown_r": 3.42, "trades": 13.0}, {"month": "2020-02", "net_pnl": 995.34, "net_r": 0.95, "win_rate": 50.0, "max_drawdown_r": 1.81, "trades": 16.0}, {"month": "2020-01", "net_pnl": 1820.09, "net_r": 2.48, "win_rate": 40.0, "max_drawdown_r": 2.17, "trades": 15.0}]}, "XAU": {"summary": {"period_start": "2020-01", "period_end": "2026-03", "months": 75, "net_pnl": -10349.47, "net_r": -22.16, "avg_win_rate": 36.19, "worst_mdd": 3.93, "avg_trades": 10.12, "positive_months": 31, "negative_months": 44, "best_month_pnl": 4353.36, "worst_month_pnl": -3164.91, "best_month_r": 5.96, "worst_month_r": -5.05}, "rows": [{"month": "2026-03", "net_pnl": 1487.56, "net_r": 2.0, "win_rate": 55.6, "max_drawdown_r": 1.28, "trades": 9.0}, {"month": "2026-02", "net_pnl": -498.88, "net_r": -0.7, "win_rate": 11.1, "max_drawdown_r": 1.04, "trades": 9.0}, {"month": "2026-01", "net_pnl": 3561.23, "net_r": 5.52, "win_rate": 38.5, "max_drawdown_r": 0.91, "trades": 13.0}, {"month": "2025-12", "net_pnl": -3164.91, "net_r": -5.05, "win_rate": 25.0, "max_drawdown_r": 2.53, "trades": 17.0}, {"month": "2025-11", "net_pnl": -981.18, "net_r": -1.77, "win_rate": 30.8, "max_drawdown_r": 1.59, "trades": 13.0}, {"month": "2025-10", "net_pnl": 2465.09, "net_r": 3.8, "win_rate": 50.0, "max_drawdown_r": 1.11, "trades": 14.0}, {"month": "2025-09", "net_pnl": 4353.36, "net_r": 5.96, "win_rate": 81.8, "max_drawdown_r": 0.48, "trades": 11.0}, {"month": "2025-08", "net_pnl": 73.59, "net_r": 0.61, "win_rate": 54.5, "max_drawdown_r": 1.73, "trades": 11.0}, {"month": "2025-07", "net_pnl": -1581.86, "net_r": -2.58, "win_rate": 25.0, "max_drawdown_r": 2.58, "trades": 8.0}, {"month": "2025-06", "net_pnl": -2173.64, "net_r": -2.93, "win_rate": 20.0, "max_drawdown_r": 3.84, "trades": 10.0}, {"month": "2025-05", "net_pnl": -2005.57, "net_r": -2.7, "win_rate": 0.0, "max_drawdown_r": 2.7, "trades": 6.0}, {"month": "2025-04", "net_pnl": 2841.53, "net_r": 3.67, "win_rate": 50.0, "max_drawdown_r": 0.96, "trades": 12.0}, {"month": "2025-03", "net_pnl": -434.81, "net_r": -0.85, "win_rate": 25.0, "max_drawdown_r": 1.9, "trades": 8.0}, {"month": "2025-02", "net_pnl": 660.38, "net_r": 0.37, "win_rate": 40.0, "max_drawdown_r": 0.37, "trades": 15.0}, {"month": "2025-01", "net_pnl": -368.11, "net_r": -0.86, "win_rate": 55.6, "max_drawdown_r": 1.82, "trades": 9.0}, {"month": "2024-12", "net_pnl": -610.05, "net_r": -1.02, "win_rate": 36.4, "max_drawdown_r": 1.25, "trades": 11.0}, {"month": "2024-11", "net_pnl": 1370.88, "net_r": 2.07, "win_rate": 40.0, "max_drawdown_r": 1.7, "trades": 10.0}, {"month": "2024-10", "net_pnl": 2081.59, "net_r": 2.81, "win_rate": 33.3, "max_drawdown_r": 0.86, "trades": 12.0}, {"month": "2024-09", "net_pnl": -1437.71, "net_r": -2.61, "win_rate": 33.3, "max_drawdown_r": 2.17, "trades": 9.0}, {"month": "2024-08", "net_pnl": -2179.52, "net_r": -3.15, "win_rate": 30.8, "max_drawdown_r": 2.44, "trades": 13.0}, {"month": "2024-07", "net_pnl": -1129.46, "net_r": -2.07, "win_rate": 30.8, "max_drawdown_r": 2.58, "trades": 13.0}, {"month": "2024-06", "net_pnl": 1622.69, "net_r": 3.55, "win_rate": 50.0, "max_drawdown_r": 0.79, "trades": 8.0}, {"month": "2024-05", "net_pnl": 406.9, "net_r": 0.56, "win_rate": 40.0, "max_drawdown_r": 1.46, "trades": 10.0}, {"month": "2024-04", "net_pnl": -2395.13, "net_r": -3.27, "win_rate": 31.3, "max_drawdown_r": 3.46, "trades": 16.0}, {"month": "2024-03", "net_pnl": 1523.97, "net_r": 2.15, "win_rate": 18.2, "max_drawdown_r": 1.32, "trades": 12.0}, {"month": "2024-02", "net_pnl": 363.37, "net_r": 0.37, "win_rate": 55.6, "max_drawdown_r": 1.23, "trades": 9.0}, {"month": "2024-01", "net_pnl": -916.31, "net_r": -0.54, "win_rate": 33.3, "max_drawdown_r": 2.64, "trades": 9.0}, {"month": "2023-12", "net_pnl": -1016.27, "net_r": -2.1, "win_rate": 37.5, "max_drawdown_r": 3.93, "trades": 16.0}, {"month": "2023-11", "net_pnl": 582.76, "net_r": 1.04, "win_rate": 58.3, "max_drawdown_r": 0.91, "trades": 12.0}, {"month": "2023-10", "net_pnl": 2248.19, "net_r": 3.85, "win_rate": 54.5, "max_drawdown_r": 0.62, "trades": 11.0}, {"month": "2023-09", "net_pnl": -1734.7, "net_r": -2.9, "win_rate": 0.0, "max_drawdown_r": 2.58, "trades": 6.0}, {"month": "2023-08", "net_pnl": -1686.76, "net_r": -2.76, "win_rate": 14.3, "max_drawdown_r": 2.76, "trades": 7.0}, {"month": "2023-07", "net_pnl": -577.38, "net_r": -1.25, "win_rate": 50.0, "max_drawdown_r": 1.35, "trades": 8.0}, {"month": "2023-06", "net_pnl": 102.35, "net_r": -0.12, "win_rate": 37.5, "max_drawdown_r": 1.37, "trades": 8.0}, {"month": "2023-05", "net_pnl": 270.54, "net_r": 0.36, "win_rate": 33.3, "max_drawdown_r": 1.92, "trades": 6.0}, {"month": "2023-04", "net_pnl": -983.5, "net_r": -1.41, "win_rate": 40.0, "max_drawdown_r": 2.21, "trades": 10.0}, {"month": "2023-03", "net_pnl": 1384.65, "net_r": 1.37, "win_rate": 46.2, "max_drawdown_r": 1.29, "trades": 13.0}, {"month": "2023-02", "net_pnl": -739.05, "net_r": -1.18, "win_rate": 60.0, "max_drawdown_r": 1.27, "trades": 5.0}, {"month": "2023-01", "net_pnl": 1262.93, "net_r": 1.95, "win_rate": 35.7, "max_drawdown_r": 1.3, "trades": 14.0}, {"month": "2022-12", "net_pnl": -305.73, "net_r": 0.42, "win_rate": 30.8, "max_drawdown_r": 1.84, "trades": 13.0}, {"month": "2022-11", "net_pnl": 354.07, "net_r": 0.32, "win_rate": 50.0, "max_drawdown_r": 0.55, "trades": 6.0}, {"month": "2022-10", "net_pnl": 3389.0, "net_r": 5.38, "win_rate": 50.0, "max_drawdown_r": 0.92, "trades": 12.0}, {"month": "2022-09", "net_pnl": 1415.12, "net_r": 1.86, "win_rate": 50.0, "max_drawdown_r": 1.09, "trades": 10.0}, {"month": "2022-08", "net_pnl": -1209.01, "net_r": -2.43, "win_rate": 18.8, "max_drawdown_r": 3.18, "trades": 16.0}, {"month": "2022-07", "net_pnl": 1175.73, "net_r": 1.44, "win_rate": 45.5, "max_drawdown_r": 0.65, "trades": 11.0}, {"month": "2022-06", "net_pnl": -1809.98, "net_r": -2.68, "win_rate": 33.3, "max_drawdown_r": 2.75, "trades": 9.0}, {"month": "2022-05", "net_pnl": -477.68, "net_r": -1.22, "win_rate": 40.0, "max_drawdown_r": 2.21, "trades": 10.0}, {"month": "2022-04", "net_pnl": -573.86, "net_r": -0.7, "win_rate": 25.0, "max_drawdown_r": 2.91, "trades": 8.0}, {"month": "2022-03", "net_pnl": -725.23, "net_r": -0.9, "win_rate": 35.7, "max_drawdown_r": 1.7, "trades": 14.0}, {"month": "2022-02", "net_pnl": 1106.93, "net_r": 1.41, "win_rate": 45.5, "max_drawdown_r": 0.32, "trades": 11.0}, {"month": "2022-01", "net_pnl": -1136.64, "net_r": -1.97, "win_rate": 20.0, "max_drawdown_r": 1.97, "trades": 5.0}, {"month": "2021-12", "net_pnl": -1551.42, "net_r": -2.7, "win_rate": 28.6, "max_drawdown_r": 2.7, "trades": 7.0}, {"month": "2021-11", "net_pnl": 115.94, "net_r": -0.43, "win_rate": 40.0, "max_drawdown_r": 2.31, "trades": 15.0}, {"month": "2021-10", "net_pnl": -286.22, "net_r": -0.44, "win_rate": 30.0, "max_drawdown_r": 1.04, "trades": 10.0}, {"month": "2021-09", "net_pnl": -1845.49, "net_r": -3.08, "win_rate": 20.0, "max_drawdown_r": 2.23, "trades": 15.0}, {"month": "2021-08", "net_pnl": 718.64, "net_r": 1.23, "win_rate": 30.8, "max_drawdown_r": 2.63, "trades": 13.0}, {"month": "2021-07", "net_pnl": -2207.4, "net_r": -2.99, "win_rate": 14.3, "max_drawdown_r": 2.56, "trades": 7.0}, {"month": "2021-06", "net_pnl": -1892.95, "net_r": -2.84, "win_rate": 25.0, "max_drawdown_r": 2.56, "trades": 8.0}, {"month": "2021-05", "net_pnl": -800.22, "net_r": -2.2, "win_rate": 46.7, "max_drawdown_r": 2.68, "trades": 15.0}, {"month": "2021-04", "net_pnl": -1783.29, "net_r": -2.79, "win_rate": 30.0, "max_drawdown_r": 3.11, "trades": 10.0}, {"month": "2021-03", "net_pnl": 1378.01, "net_r": 2.53, "win_rate": 60.0, "max_drawdown_r": 1.98, "trades": 10.0}, {"month": "2021-02", "net_pnl": -875.66, "net_r": -1.82, "win_rate": 14.3, "max_drawdown_r": 2.79, "trades": 7.0}, {"month": "2021-01", "net_pnl": -355.22, "net_r": -0.58, "win_rate": 27.3, "max_drawdown_r": 1.05, "trades": 11.0}, {"month": "2020-12", "net_pnl": -1848.19, "net_r": -3.21, "win_rate": 25.0, "max_drawdown_r": 3.47, "trades": 8.0}, {"month": "2020-11", "net_pnl": -252.81, "net_r": -0.29, "win_rate": 20.0, "max_drawdown_r": 0.3, "trades": 5.0}, {"month": "2020-10", "net_pnl": -1803.32, "net_r": -3.26, "win_rate": 20.0, "max_drawdown_r": 2.26, "trades": 10.0}, {"month": "2020-09", "net_pnl": -1365.46, "net_r": -1.89, "win_rate": 33.3, "max_drawdown_r": 2.33, "trades": 12.0}, {"month": "2020-08", "net_pnl": -1150.36, "net_r": -1.55, "win_rate": 20.0, "max_drawdown_r": 1.84, "trades": 5.0}, {"month": "2020-07", "net_pnl": 1371.65, "net_r": 2.08, "win_rate": 50.0, "max_drawdown_r": 0.82, "trades": 10.0}, {"month": "2020-06", "net_pnl": -1392.69, "net_r": -2.11, "win_rate": 22.2, "max_drawdown_r": 1.81, "trades": 9.0}, {"month": "2020-05", "net_pnl": -628.08, "net_r": -1.04, "win_rate": 50.0, "max_drawdown_r": 1.04, "trades": 6.0}, {"month": "2020-04", "net_pnl": -1136.73, "net_r": -1.53, "win_rate": 33.3, "max_drawdown_r": 1.81, "trades": 3.0}, {"month": "2020-03", "net_pnl": 87.44, "net_r": -0.11, "win_rate": 42.9, "max_drawdown_r": 0.9, "trades": 7.0}, {"month": "2020-02", "net_pnl": 2708.2, "net_r": 4.33, "win_rate": 60.0, "max_drawdown_r": 1.57, "trades": 10.0}, {"month": "2020-01", "net_pnl": 1194.68, "net_r": 1.41, "win_rate": 62.5, "max_drawdown_r": 0.77, "trades": 8.0}]}};
+const META = {
+  BTC:{title:'BTCUSDT',badge:'Primary Market',note:'The headline market. Strongest overall readability and profitability, so it leads the showcase.'},
+  ETH:{title:'ETHUSDT',badge:'Secondary Market',note:'A real edge with rougher volatility and drawdowns. A supporting market, not the headline act.'},
+  XAU:{title:'XAUUSD',badge:'Additional Market',note:'Shown for validation, warts and all. Gold has not rewarded this system the way crypto has, and we would rather you see that here than discover it live.'}
+};
+let market='BTC', showAll=false;
+const fmt=(v,d=2)=>new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const money=v=>(v<0?'-$':'+$')+fmt(Math.abs(v));
+const cls=v=>v>=0?'pos':'neg';
+function kpi(label,value,hint,c=''){return `<div class="kpi"><div class="label">${label}</div><div class="value ${c}">${value}</div><div class="hint">${hint}</div></div>`}
+function render(){
+  const d=DATA[market], s=d.summary, rows=[...d.rows].reverse();
+  document.querySelectorAll('#marketTabs .tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===market));
+  document.getElementById('marketNote').innerHTML=`<b>${META[market].badge} · ${s.period_start} → ${s.period_end} · ${s.months} months</b>${META[market].note}`;
+  document.getElementById('kpis').innerHTML=
+    kpi('Net PnL',money(s.net_pnl),'Total cumulative profit / loss',cls(s.net_pnl))+
+    kpi('Net R',(s.net_r>=0?'+':'')+fmt(s.net_r,2)+'R','Total cumulative R multiple',cls(s.net_r))+
+    kpi('Avg win rate',fmt(s.avg_win_rate,1)+'%','Average monthly win rate')+
+    kpi('Worst drawdown',fmt(s.worst_mdd,2)+'R','Deepest single-month max drawdown','neg')+
+    kpi('Trades / month',fmt(s.avg_trades,1),'Average monthly trade count')+
+    kpi('Positive / negative',s.positive_months+' / '+s.negative_months,'Winning months vs losing months');
+  // equity curve
+  let cum=0; const pts=rows.map(r=>cum+=r.net_pnl);
+  const min=Math.min(0,...pts), max=Math.max(0,...pts), W=1160,H=260,P=14;
+  const X=i=>P+i*(W-2*P)/(pts.length-1), Y=v=>H-P-((v-min)/(max-min||1))*(H-2*P);
+  const line=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  const area=line+` L${X(pts.length-1)} ${Y(0)} L${X(0)} ${Y(0)} Z`;
+  document.getElementById('equity').innerHTML=
+   `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Cumulative PnL equity curve">
+    <defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5b301" stop-opacity=".32"/><stop offset="1" stop-color="#f5b301" stop-opacity="0"/>
+    </linearGradient></defs>
+    <line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(244,239,230,.25)" stroke-dasharray="5 5"/>
+    <path d="${area}" fill="url(#eqg)"/>
+    <path d="${line}" fill="none" stroke="#f5b301" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="${X(pts.length-1)}" cy="${Y(pts[pts.length-1])}" r="5" fill="#f5b301"/>
+    <text x="${W-P}" y="${Math.max(18,Y(pts[pts.length-1])-14)}" text-anchor="end" fill="#f4efe6" font-family="JetBrains Mono" font-size="16">${money(pts[pts.length-1])}</text>
+   </svg>`;
+  document.getElementById('eqStart').textContent=rows[0].month;
+  document.getElementById('eqEnd').textContent=rows[rows.length-1].month;
+  // monthly bars
+  const peak=Math.max(...rows.map(r=>Math.abs(r.net_pnl)));
+  const bars=document.getElementById('bars');
+  bars.innerHTML=rows.map((r,i)=>{
+    const h=Math.max(2,Math.abs(r.net_pnl)/peak*92);
+    const pos=r.net_pnl>=0?`bottom:50%`:`top:50%`;
+    return `<div class="bar ${r.net_pnl>=0?'pos-b':'neg-b'}" style="height:${h}px;${pos};left:calc(${i*100/rows.length}% + 1px);width:calc(${100/rows.length}% - 2px)" data-tip="${r.month} · ${money(r.net_pnl)} · ${fmt(r.net_r,2)}R"></div>`;
+  }).join('')+'<div class="zero" style="top:50%"></div>';
+  const tip=document.getElementById('barTip');
+  bars.querySelectorAll('.bar').forEach(b=>{
+    b.addEventListener('mouseenter',()=>{tip.textContent=b.dataset.tip;tip.style.opacity=1;
+      tip.style.left=(b.offsetLeft+b.offsetWidth/2)+'px';tip.style.top='0px';});
+    b.addEventListener('mouseleave',()=>tip.style.opacity=0);
+  });
+  document.getElementById('barStart').textContent=rows[0].month;
+  document.getElementById('barEnd').textContent=rows[rows.length-1].month;
+  document.getElementById('insight').innerHTML=
+    kpi('Best month',money(s.best_month_pnl),'Single best monthly PnL','pos')+
+    kpi('Worst month',money(s.worst_month_pnl),'Single worst monthly PnL','neg')+
+    kpi('Best month R','+'+fmt(s.best_month_r,2)+'R','Strongest R month','pos')+
+    kpi('Worst month R',fmt(s.worst_month_r,2)+'R','Weakest R month','neg');
+  const vis=showAll?d.rows:d.rows.slice(0,12);
+  document.getElementById('tbody').innerHTML=vis.map(r=>
+   `<tr><td>${r.month}</td><td class="${cls(r.net_pnl)}">${money(r.net_pnl)}</td>
+    <td class="${cls(r.net_r)}">${fmt(r.net_r,2)}R</td><td>${fmt(r.win_rate,1)}%</td>
+    <td>${fmt(r.max_drawdown_r,2)}R</td><td>${fmt(r.trades,0)}</td></tr>`).join('');
+  document.getElementById('toggleRows').textContent=showAll?'Show fewer months':`Show all ${d.rows.length} months`;
+}
+document.getElementById('marketTabs').innerHTML=Object.keys(META).map(k=>
+  `<button class="tab" role="tab" data-m="${k}" aria-selected="${k===market}">${META[k].title}</button>`).join('');
+document.querySelectorAll('#marketTabs .tab').forEach(t=>t.addEventListener('click',()=>{market=t.dataset.m;showAll=false;render();}));
+document.getElementById('toggleRows').addEventListener('click',()=>{showAll=!showAll;render();});
+render();
+</script>
+</body>
+</html>
